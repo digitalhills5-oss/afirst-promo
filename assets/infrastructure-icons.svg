@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="shop" viewBox="0 0 24 24"><path d="M4 10h16v10H4zM3 10l2-5h14l2 5M8 10v3m4-3v3m4-3v3"/><path d="M7 20v-4h4v4"/></symbol>
+  <symbol id="pharmacy" viewBox="0 0 24 24"><path d="M8 4h8v16H8z"/><path d="M12 8v8M9 12h6"/></symbol>
+  <symbol id="hospital" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/><path d="M12 7v10M7 12h10"/></symbol>
+  <symbol id="kinder" viewBox="0 0 24 24"><path d="M4 20V9l8-6 8 6v11M9 20v-5h6v5M3 20h18"/></symbol>
+  <symbol id="school" viewBox="0 0 24 24"><path d="m3 10 9-6 9 6M5 10v10h14V10M9 20v-5h6v5"/></symbol>
+  <symbol id="zoo" viewBox="0 0 24 24"><path d="M4 19c1-5 3-8 8-8s7 3 8 8M7 8c-1-2 0-4 2-4m8 4c1-2 0-4-2-4M12 11V5"/></symbol>
+  <symbol id="alpaca" viewBox="0 0 24 24"><path d="M7 20v-7c0-3 2-5 5-5s5 2 5 5v7M7 10 5 6l2-2 2 3m8 3 2-4-2-2-2 3M9 20h6"/></symbol>
+  <symbol id="horse" viewBox="0 0 24 24"><path d="M6 20v-6l3-5 5-3 4 2-1 4-3 1-2 7M6 14h8M17 8l2-3 2 2-1 4"/></symbol>
+  <symbol id="ski" viewBox="0 0 24 24"><path d="m5 4 5 16M13 4l5 16M3 20h18M4 8h5M15 8h5"/></symbol>
+  <symbol id="food" viewBox="0 0 24 24"><path d="M5 3v8m3-8v8m-3 0v10m3-10V3M14 3v7c0 2 2 3 4 3V3m-2 10v7"/></symbol>
+  <symbol id="kart" viewBox="0 0 24 24"><path d="M4 15h16l-2-5H7l-3 5Zm3 0v3m10-3v3M7 18h10M9 10l1-3h4l1 3"/></symbol>
+</svg>

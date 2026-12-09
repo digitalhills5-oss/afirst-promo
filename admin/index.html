@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Управление объектами — А‑Первый</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body class="admin-page">
+  <main class="login-view" id="login-view">
+    <section class="login-card" aria-labelledby="login-title">
+      <a class="admin-brand" href="/" aria-label="А‑Первый — на главную"><span class="admin-brand-mark">A</span><span>А‑Первый<small>Панель управления</small></span></a>
+      <div class="login-heading">
+        <p class="admin-kicker">Управление контентом</p>
+        <h1 id="login-title">Вход в админ‑панель</h1>
+        <p>Редактирование объектов на генплане посёлка.</p>
+      </div>
+      <form id="login-form" class="login-form">
+        <label>Логин<input name="login" type="text" autocomplete="username" required autofocus></label>
+        <label>Пароль<span class="password-field"><input name="password" type="password" autocomplete="current-password" required><button type="button" class="password-toggle" aria-label="Показать пароль" aria-pressed="false">Показать</button></span></label>
+        <p class="form-message" id="login-error" role="alert" hidden></p>
+        <button class="admin-primary login-submit" type="submit">Войти<span aria-hidden="true">→</span></button>
+      </form>
+      <a class="login-back" href="/promo.html#choice">Вернуться на сайт</a>
+    </section>
+  </main>
+
+  <div class="admin-workspace" id="workspace" hidden>
+    <header class="admin-header">
+      <a class="admin-brand" href="/" aria-label="А‑Первый — на главную"><span class="admin-brand-mark">A</span><span>А‑Первый<small>Панель управления</small></span></a>
+      <nav class="admin-header-actions" aria-label="Действия панели"><a href="/promo.html#choice" target="_blank" rel="noopener">Открыть сайт ↗</a><button type="button" id="logout-button">Выйти</button></nav>
+    </header>
+
+    <main class="admin-main">
+      <section class="admin-toolbar" aria-labelledby="page-title">
+        <div><p class="admin-kicker">Контент сайта</p><h1 id="page-title">Выбор объекта</h1><p>Наведите на метку для просмотра или нажмите для редактирования.</p></div>
+        <div class="object-counter"><strong id="filled-count">0</strong><span>из <span id="total-count">19</span> объектов заполнено</span></div>
+      </section>
+      <ul class="admin-legend" aria-label="Обозначения статусов">
+        <li><span data-status="empty"></span>Не заполнено</li>
+        <li><span data-status="available"></span>В продаже</li>
+        <li><span data-status="sold"></span>Продано</li>
+        <li><span data-status="reserved"></span>Забронировано</li>
+      </ul>
+
+      <section class="map-card" aria-label="Редактор генплана">
+        <div class="admin-map-scroll">
+          <div class="admin-map" id="admin-map">
+            <img src="/assets/promo-map.webp" width="1672" height="940" alt="Генплан посёлка А‑Первый">
+            <div class="admin-map-pins" id="admin-map-pins"></div>
+          </div>
+        </div>
+        <p class="map-loading" id="map-loading" role="status">Загружаем объекты…</p>
+      </section>
+    </main>
+  </div>
+
+  <aside class="object-tooltip admin-tooltip" id="admin-tooltip" role="tooltip" hidden>
+    <header><h2 data-tooltip-title></h2><span data-tooltip-status></span></header>
+    <div class="tooltip-numbers"><p><span>Площадь</span><strong data-tooltip-area></strong></p><p><span>Стоимость</span><strong data-tooltip-price></strong></p></div>
+    <img data-tooltip-photo alt="">
+    <ul data-tooltip-specs></ul>
+    <p data-tooltip-description></p>
+  </aside>
+
+  <dialog class="object-editor" id="object-editor" aria-labelledby="editor-title">
+    <form id="object-form" novalidate>
+      <button type="button" class="editor-close" id="editor-close" aria-label="Закрыть редактор">×</button>
+      <div class="editor-heading"><p class="admin-kicker">Редактирование объекта</p><h2 id="editor-title">Дом</h2></div>
+      <div class="editor-layout">
+        <div class="editor-fields">
+          <label class="field-status">Статус<select name="status" required><option value="available">В продаже</option><option value="reserved">Забронировано</option><option value="sold">Продано</option></select></label>
+          <div class="field-row"><label for="field-number">Номер дома *</label><div><input id="field-number" name="number" type="text" inputmode="numeric" data-numeric="integer" required></div></div>
+          <div class="field-row"><label for="field-area">Площадь *</label><div class="field-with-unit"><input id="field-area" name="area" type="text" inputmode="decimal" data-numeric="decimal" required><span>кв.м</span></div></div>
+          <div class="field-row"><label for="field-price">Стоимость *</label><div class="field-with-unit"><input id="field-price" name="price" type="text" inputmode="numeric" data-numeric="integer" required><span>руб</span></div></div>
+          <div class="field-row"><label for="field-discount">Скидка</label><div class="field-with-unit"><input id="field-discount" name="discount" type="text" inputmode="decimal" data-numeric="decimal"><span>%</span></div></div>
+          <div class="field-row"><label for="field-old-price">Старая цена</label><div class="field-with-unit"><input id="field-old-price" name="oldPrice" type="text" inputmode="numeric" data-numeric="integer"><span>руб</span></div></div>
+          <div class="field-row"><label for="field-floors">Этажность *</label><div class="field-with-unit"><input id="field-floors" name="floors" type="text" inputmode="numeric" data-numeric="integer" required><span>этажей</span></div></div>
+          <div class="field-row"><label for="field-plot">Участок *</label><div class="field-with-unit"><input id="field-plot" name="plot" type="text" inputmode="decimal" data-numeric="decimal" required><span>сот</span></div></div>
+          <div class="field-row"><label for="field-bedrooms">Спален *</label><div><input id="field-bedrooms" name="bedrooms" type="text" inputmode="numeric" data-numeric="integer" required></div></div>
+          <div class="field-row"><label for="field-bathrooms">Санузлов *</label><div><input id="field-bathrooms" name="bathrooms" type="text" inputmode="numeric" data-numeric="integer" required></div></div>
+          <label class="field-description" for="field-description">Описание *<textarea id="field-description" name="description" rows="7" maxlength="5000" required></textarea></label>
+        </div>
+        <section class="photo-editor" aria-labelledby="photo-title">
+          <h3 id="photo-title">Фотогалерея *</h3>
+          <p>До 10 фото, весом не более 1 МБ каждое. JPG, PNG или WebP.</p>
+          <div class="photo-list" id="photo-list"></div>
+          <label class="photo-upload" for="photo-input"><span aria-hidden="true">+</span><small>Добавить фото</small></label>
+          <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+          <p class="field-error" id="photo-error" role="alert" hidden></p>
+        </section>
+      </div>
+      <p class="form-message" id="editor-error" role="alert" hidden></p>
+      <footer class="editor-actions"><button type="button" class="editor-clear" id="editor-clear">Очистить данные</button><button type="submit" class="admin-primary" id="save-object">Сохранить</button></footer>
+    </form>
+  </dialog>
+
+  <div class="admin-toast" id="admin-toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
