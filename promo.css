@@ -1187,3 +1187,6 @@ html { scroll-behavior: smooth; }
 @media (max-width: 800px) {
   .choice-section::before { background: none; }
 }
+@media (max-width: 800px) {
+  .choice-heading h2 { display: none; }
+}

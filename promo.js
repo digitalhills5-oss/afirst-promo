@@ -597,6 +597,11 @@ function positionChoicePins() {
     right: 'auto',
     bottom: 'auto'
   });
+  // На мобильных изображение занимает ту же область, что и метки, без обрезки object-fit.
+  const mapBounds = window.matchMedia('(max-width: 800px)').matches
+    ? { width: `${renderedWidth}px`, height: `${renderedHeight}px`, left: `${(sectionWidth - renderedWidth) / 2}px`, top: `${(sectionHeight - renderedHeight) / 2}px`, right: 'auto', bottom: 'auto' }
+    : { width: '', height: '', left: '', top: '', right: '', bottom: '' };
+  Object.assign(choiceMap.style, mapBounds);
 }
 
 function hideChoiceTooltip() {
