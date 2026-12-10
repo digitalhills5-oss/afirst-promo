@@ -1,6 +1,12 @@
 const promoMobile = window.matchMedia('(max-width: 800px)');
 const promoReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const clamp01 = value => Math.min(1, Math.max(0, value));
+const heroSection = document.querySelector('.hero');
+const heroLogo = document.querySelector('.hero-logo');
+// Вне обрезаемого первого экрана логотип остаётся закреплённым в окне.
+document.body.append(heroLogo);
+const heroPrivate = document.querySelector('.hero-private');
+const heroMenuToggle = document.querySelector('.hero-menu-toggle');
 
 // Видео в неизменённой hero-секции.
 const videoDialog = document.querySelector('.video-dialog');
@@ -40,6 +46,8 @@ const locationRevealItems = [
 ];
 
 // Водная рябь jquery.ripples появляется от курсора только при наведении.
+// Отключено по запросу: эффект закомментирован, можно вернуть, убрав обёртку комментария.
+/*
 if (!promoReducedMotion.matches && window.matchMedia('(hover: hover) and (pointer: fine)').matches && window.jQuery?.fn?.ripples) {
   infraCards.forEach(card => {
     const container = card.querySelector('.infra-card-image');
@@ -90,6 +98,7 @@ if (!promoReducedMotion.matches && window.matchMedia('(hover: hover) and (pointe
     }
   });
 }
+*/
 
 const readyRevealCards = [...document.querySelectorAll('.ready-card')];
 readyRevealCards.forEach((card, index) => card.style.setProperty('--card-index', index));
@@ -113,8 +122,18 @@ function updateInfraDirections() {
   });
 }
 
+const infraFadeObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => entry.target.classList.toggle('is-mobile-visible', entry.isIntersecting));
+}, { threshold: .08 });
+infraCards.forEach(card => infraFadeObserver.observe(card));
+document.body.classList.add('infra-fade-ready');
+
 function updateInfraCards() {
   const mobile = promoMobile.matches;
+  if (mobile) {
+    infraCards.forEach(card => { card.style.opacity = ''; card.style.transform = ''; });
+    return;
+  }
   const sectionEntry = mobile
     ? 1
     : clamp01((window.innerHeight - horizontalSection.getBoundingClientRect().top) / (window.innerHeight * .65));
@@ -134,10 +153,8 @@ function updateInfraCards() {
       const horizontalReveal = clamp01((window.innerWidth - left) / (window.innerWidth * .35));
       reveal = Math.min(sectionEntry, horizontalReveal);
     }
-    const direction = Number(card.dataset.enterDirection) || 1;
-    const offset = direction * (1 - reveal) * window.innerHeight * .9;
     card.style.opacity = reveal.toFixed(3);
-    card.style.transform = `translate3d(0, ${offset.toFixed(2)}px, 0)`;
+    card.style.transform = '';
   });
 }
 
@@ -195,6 +212,7 @@ function scrollToPromoTarget(selector, behavior = promoReducedMotion.matches ? '
 }
 
 document.querySelector('.promo-burger').addEventListener('click', () => promoMenu.showModal());
+heroMenuToggle.addEventListener('click', () => promoMenu.showModal());
 document.querySelector('.promo-menu-close').addEventListener('click', () => promoMenu.close());
 promoMenu.querySelectorAll('a[href^="#"]').forEach(link => {
   link.addEventListener('click', event => {
@@ -205,22 +223,101 @@ promoMenu.querySelectorAll('a[href^="#"]').forEach(link => {
   });
 });
 
-// Сквозные логотип и бургер: появление после hero и контраст на тёмных секциях.
+// Hero и пять обратимых scroll-шагов секции «Место».
 const promoChrome = document.querySelector('.promo-chrome');
 const placeSection = document.querySelector('.promo-place');
+const placeEffectContainer = document.querySelector('.promo-place-effect');
+const placeSecondImage = document.querySelector('.promo-place-image--second');
+let placeEffect = null;
+let placeEffectSecond = false;
+
+function updateHeroScene() {
+  if (promoMobile.matches || promoReducedMotion.matches) {
+    heroSection.style.removeProperty('--hero-crop');
+    heroSection.style.removeProperty('--hero-lift');
+    // «Личный просмотр» фиксирован на 300px скролла, дальше уходит вверх.
+    heroPrivate.style.transform = `translate3d(0, ${-Math.max(0, window.scrollY - 300).toFixed(2)}px, 0)`;
+    heroMenuToggle.style.transform = '';
+    heroMenuToggle.classList.remove('is-hidden');
+    return;
+  }
+  // Сначала уменьшаем закреплённый кадр; затем он уходит естественной прокруткой.
+  const shrinkProgress = clamp01(window.scrollY / 160);
+  heroSection.style.setProperty('--hero-frame-scale', (1 - shrinkProgress * .08).toFixed(4));
+  heroSection.style.removeProperty('--hero-crop');
+  heroSection.style.removeProperty('--hero-lift');
+  heroPrivate.style.transform = '';
+  const releaseOffset = Math.max(0, window.scrollY - 300);
+  heroMenuToggle.style.transform = `translate3d(0, ${-releaseOffset.toFixed(2)}px, 0)`;
+  heroMenuToggle.classList.toggle('is-hidden', window.scrollY >= placeSection.offsetTop - 80);
+}
+
+function initPlaceEffect() {
+  if (placeEffect || promoMobile.matches || promoReducedMotion.matches || typeof window.hoverEffect !== 'function') return;
+  try {
+    placeEffect = new window.hoverEffect({
+      parent: placeEffectContainer,
+      image1: 'assets/promo-place-first.webp',
+      image2: 'assets/promo-place-second.webp',
+      displacementImage: 'assets/promo-place-displacement.png',
+      imagesRatio: 720 / 1280,
+      intensity: .24,
+      speedIn: .95,
+      speedOut: .85,
+      hover: false,
+      easing: 'expo.out'
+    });
+  } catch {
+    // При недоступном WebGL остаётся обратимый CSS-crossfade.
+    placeEffect = null;
+  }
+}
+
+function updatePlaceScene() {
+  const staticScene = promoMobile.matches || promoReducedMotion.matches;
+  if (staticScene) {
+    placeSection.style.setProperty('--place-text', 1);
+    placeSection.style.setProperty('--place-enter', 1);
+    placeSection.style.setProperty('--place-clip', '0%');
+    placeSection.style.setProperty('--place-exit', 0);
+    placeSecondImage.style.opacity = 0;
+    placeSection.classList.remove('is-second-image');
+    return;
+  }
+
+  const distance = Math.max(placeSection.offsetHeight - window.innerHeight, 1);
+  const progress = clamp01((window.scrollY - placeSection.offsetTop) / distance);
+  const stage = (start, end) => clamp01((progress - start) / (end - start));
+  const entryProgress = clamp01((window.innerHeight - placeSection.getBoundingClientRect().top) / (window.innerHeight * .55));
+  // Положение и прозрачность вычисляются из прокрутки, без скачков на границах фаз.
+  const enterProgress = Math.max(entryProgress, stage(0, .22));
+  const expandProgress = stage(0, .5);
+  const imageProgress = stage(.55, .75);
+  const captionProgress = stage(.72, .9);
+  placeSection.style.setProperty('--place-text', entryProgress.toFixed(4));
+  placeSection.style.setProperty('--place-enter', enterProgress.toFixed(4));
+  placeSection.style.setProperty('--place-clip', `${(27 * (1 - expandProgress)).toFixed(3)}%`);
+  placeSection.style.setProperty('--place-caption-opacity', captionProgress.toFixed(4));
+  placeSection.style.setProperty('--place-exit', 0);
+  placeSecondImage.style.opacity = imageProgress.toFixed(4);
+}
+
 function updateChrome() {
-  promoChrome.classList.toggle('is-visible', window.scrollY >= placeSection.offsetTop - window.innerHeight * .45);
-  if (!promoChrome.classList.contains('is-visible')) return;
+  const chromeVisible = window.scrollY >= placeSection.offsetTop - window.innerHeight * .45;
+  promoChrome.classList.toggle('is-visible', chromeVisible);
+  heroLogo.classList.toggle('is-clear', window.scrollY >= placeSection.offsetTop);
   const updateContrast = element => {
     const bounds = element.getBoundingClientRect();
     const x = bounds.left + bounds.width / 2;
     const y = bounds.top + bounds.height / 2;
     const onDark = document.elementsFromPoint(x, y).some(candidate => {
-      if (candidate.closest('.promo-chrome, dialog')) return false;
+      if (candidate.closest('.promo-chrome, .hero-header, .hero-logo, dialog')) return false;
       return Boolean(candidate.closest('[data-contrast="dark"]'));
     });
     element.classList.toggle('on-dark', onDark);
   };
+  updateContrast(heroLogo);
+  if (!chromeVisible) return;
   updateContrast(document.querySelector('.promo-chrome-logo'));
   updateContrast(document.querySelector('.promo-burger'));
 }
@@ -328,6 +425,8 @@ function measurePromoScenes() {
 }
 
 function updatePromoScenes() {
+  updateHeroScene();
+  updatePlaceScene();
   updateChrome();
   updateReadyCards();
 
@@ -1232,3 +1331,42 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Escape' && !nearbyPanel.hidden) closeNearbyPanel();
 });
 renderNearby();
+
+// На телефоне карта и слой меток перемещаются и масштабируются синхронно.
+(() => {
+  const mobile = window.matchMedia('(max-width: 800px)');
+  const controls = document.createElement('div');
+  controls.className = 'choice-controls';
+  controls.innerHTML = '<span class="choice-drag-hint" aria-hidden="true">↔</span><button type="button" data-zoom="out" aria-label="Уменьшить карту">−</button><button type="button" data-zoom="in" aria-label="Увеличить карту">+</button>';
+  choiceSection.append(controls);
+  let zoom = 1, offset = 0, startX = 0, startOffset = 0, dragging = false;
+  const render = () => {
+    if (!mobile.matches) { choiceMap.style.transform = ''; choicePins.style.transform = ''; return; }
+    const width = parseFloat(choicePins.style.width) || choiceSection.clientWidth;
+    const limit = Math.max(0, (width * zoom - choiceSection.clientWidth) / 2);
+    offset = Math.max(-limit, Math.min(limit, offset));
+    const transform = `translateX(${offset}px) scale(${zoom})`;
+    choiceMap.style.transform = transform;
+    choicePins.style.transform = transform;
+    controls.querySelector('[data-zoom="out"]').disabled = zoom <= 1;
+    controls.querySelector('[data-zoom="in"]').disabled = zoom >= 2;
+  };
+  controls.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    zoom = Math.max(1, Math.min(2, zoom + (button.dataset.zoom === 'in' ? .25 : -.25)));
+    render();
+  });
+  choiceSection.addEventListener('pointerdown', event => {
+    if (!mobile.matches || getComputedStyle(controls).display === 'none' || event.pointerType !== 'touch' || event.target.closest('.choice-controls')) return;
+    dragging = true; startX = event.clientX; startOffset = offset;
+  });
+  choiceSection.addEventListener('pointermove', event => {
+    if (!dragging) return;
+    offset = startOffset + event.clientX - startX;
+    render();
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(type => choiceSection.addEventListener(type, () => { dragging = false; }));
+  window.addEventListener('resize', render);
+  render();
+})();

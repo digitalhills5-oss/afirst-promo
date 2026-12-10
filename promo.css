@@ -124,16 +124,15 @@ html { scroll-behavior: smooth; }
 .promo-menu-main { display: block; max-width: 900px; margin: 36px auto 0; color: var(--olive); }
 .promo-menu :focus-visible { outline-color: var(--page); }
 
-/* Место */
+/* Место: на мобильном статичная секция, на десктопе пять scroll-состояний. */
 .promo-place {
   position: relative;
-  display: grid;
-  place-content: center;
-  min-height: 580px;
-  padding: 130px 20px 90px;
+  padding: 110px 20px 80px;
   overflow: hidden;
   text-align: center;
 }
+.promo-place-sticky { position: relative; }
+.promo-place-copy { position: relative; z-index: 2; }
 .promo-place-ornament {
   position: absolute;
   inset: auto 0 0;
@@ -151,7 +150,28 @@ html { scroll-behavior: smooth; }
   text-transform: uppercase;
 }
 .promo-place h2 .accent { color: var(--green); }
-.promo-place > p { position: relative; margin-top: 28px; color: var(--muted); font-size: 16px; line-height: 1.65; }
+.promo-place-copy > p { position: relative; margin-top: 28px; color: var(--muted); font-size: 16px; line-height: 1.65; }
+.promo-place-media {
+  position: relative;
+  width: 100%;
+  margin-top: 52px;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+}
+.promo-place-effect { position: absolute; inset: 0; overflow: hidden; }
+.promo-place-image { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.promo-place-image--second { opacity: 0; }
+.promo-place-effect canvas { position: absolute !important; z-index: 2; inset: 0; display: block; width: 100% !important; height: 100% !important; pointer-events: none; }
+
+/* Логотип Promo сохраняет форму, но может терять светлую подложку. */
+.promo-page .hero-logo { display: block; color: var(--green); }
+.hero-logo-backdrop { position: absolute; inset: 0; background: #f3f0eb; backdrop-filter: blur(10px); transition: opacity 260ms ease; }
+.promo-page .hero-logo svg { position: relative; display: block; width: 100%; height: 100%; overflow: visible; }
+.promo-page .hero-logo text { fill: currentColor; font: 500 6.7px Wix, Arial, sans-serif; letter-spacing: 1.25px; }
+.promo-page .hero-logo use { color: currentColor; }
+.promo-page .hero-logo.is-clear .hero-logo-backdrop { opacity: 0; }
+.promo-page .hero-logo.on-dark { color: var(--page); }
+.hero-menu-toggle { display: none; }
 
 /* На телефоне — обычный вертикальный поток, на десктопе — горизонтальная сцена. */
 .promo-horizontal { position: relative; }
@@ -354,7 +374,7 @@ html { scroll-behavior: smooth; }
 .gallery-image.is-active { opacity: 1; transform: scale(1); }
 .gallery-stage:hover .gallery-image.is-active { transform: scale(1.012); }
 .gallery-controls { display: flex; align-items: center; justify-content: flex-start; gap: 22px; margin: 24px 20px 0; color: #f4f1ecb8; }
-.gallery-counter { font-size: 12px; font-variant-numeric: tabular-nums; letter-spacing: .12em; }
+.gallery-counter { display: none; }
 
 /* Стрелки слайдеров (журнал, галерея) */
 .slider-nav { display: flex; gap: 10px; margin-left: auto; }
@@ -446,7 +466,7 @@ html { scroll-behavior: smooth; }
 .journal-image > .journal-date { position: absolute; top: 16px; left: 16px; display: grid; place-items: center; min-height: 40px; padding: 0 12px; background: #f4f1ece8; color: var(--green); font: 400 16px/1 var(--display); letter-spacing: .04em; white-space: nowrap; }
 .journal-card h3 { margin-top: 18px; font: 400 30px/1.1 var(--display); text-transform: uppercase; }
 .journal-card > p { margin-top: 10px; color: var(--muted); font-size: 15px; line-height: 1.5; }
-.journal-progress { display: flex; align-items: center; gap: 16px; margin: 22px 16px 0; color: var(--muted); font-size: 12px; }
+.journal-progress { display: none; align-items: center; gap: 16px; margin: 22px 16px 0; color: var(--muted); font-size: 12px; }
 .journal-progress > span { position: relative; width: 160px; height: 1px; background: #37454326; }
 .journal-progress > span::after { content: ""; position: absolute; inset: 0; background: var(--green); transform: scaleX(var(--journal-progress, 0)); transform-origin: left; }
 .journal-progress output { min-width: 52px; }
@@ -468,7 +488,7 @@ html { scroll-behavior: smooth; }
 .care-services p { margin-top: 8px; color: var(--tree); font-size: 15px; line-height: 1.5; }
 
 /* Вопросы */
-.faq-section { padding: 76px 16px; }
+.faq-section { padding: 76px 16px; padding-top: 28px; padding-bottom: 28px; }
 .faq-section > h2 { color: var(--tree); font: 400 38px var(--display); text-transform: uppercase; }
 .faq-grid { display: grid; gap: 12px; margin-top: 34px; }
 .faq-grid details { border-top: 1px solid #37454333; }
@@ -616,9 +636,141 @@ html { scroll-behavior: smooth; }
   .promo-menu { padding: 80px 9vw; }
   .promo-menu nav a { min-height: 76px; font-size: 48px; }
 
-  .promo-place { min-height: 720px; padding: 30px 8vw 120px; }
+  /* Hero Promo: полноэкранный кадр, сужение до 10% и фиксированная навигация. */
+  .promo-page .hero { height: 135vh; height: 135svh; overflow: visible; background: var(--page); }
+  .promo-page .hero-background { display: none; }
+  .promo-page .hero-inner {
+    --u: .0520833333vw;
+    position: sticky;
+    top: 0;
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    height: 100svh;
+    min-height: 640px;
+    aspect-ratio: auto;
+    margin: 0;
+    overflow: hidden;
+    container-type: normal;
+  }
+  .promo-page .hero-visual {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    clip-path: inset(0 var(--hero-crop, 0%) 0 var(--hero-crop, 0%));
+    transform: translate3d(0, var(--hero-lift, 0px), 0);
+    will-change: transform, clip-path;
+  }
+  .promo-page .hero-visual img { object-position: 50% 52%; }
+  .promo-page .hero-shade {
+    background: linear-gradient(to bottom, #252c2b6e 0%, #252c2b00 14%, #252c2b00 52%, #252c2b8c 68%, #252c2b 100%);
+  }
+  .promo-page .hero-kicker,
+  .promo-page .hero-title,
+  .promo-page .hero-download,
+  .promo-page .hero-note,
+  .promo-page .hero-release,
+  .promo-page .hero-tour { transform: translate3d(0, var(--hero-lift, 0px), 0); will-change: transform; }
+  .promo-page .hero-logo {
+    position: fixed;
+    z-index: 72;
+    left: calc(139 * var(--u));
+    top: calc(-8 * var(--u));
+    width: calc(127 * var(--u));
+    height: calc(126 * var(--u));
+    min-width: 82px;
+    min-height: 82px;
+    transform: none;
+  }
+  .promo-page .hero-private {
+    position: fixed;
+    z-index: 72;
+    left: auto;
+    right: calc(145 * var(--u));
+    top: calc(51 * var(--u));
+    width: max(160px, calc(216 * var(--u)));
+    height: calc(45 * var(--u));
+    min-height: 44px;
+    padding: calc(8 * var(--u)) calc(18 * var(--u));
+    border-radius: calc(29 * var(--u)) 0 0 0;
+    background: #eaea92;
+    color: var(--tree);
+    font-size: max(12px, calc(16 * var(--u)));
+    font-weight: 400;
+    white-space: nowrap;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+  .promo-page .hero-private:hover { background: #f1f1a8; }
+  .promo-page .hero-menu-toggle {
+    position: fixed;
+    z-index: 72;
+    top: calc(51 * var(--u));
+    right: calc(27 * var(--u));
+    display: block;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid #ffffff5e;
+    border-radius: 50%;
+    background: #ffffff42;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 180ms ease, opacity 180ms ease;
+  }
+  .promo-page .hero-menu-toggle:hover { background: #ffffff66; }
+  .promo-page .hero-menu-toggle span { position: absolute; left: 11px; width: 20px; height: 1px; background: currentColor; }
+  .promo-page .hero-menu-toggle span:first-child { top: 17px; }
+  .promo-page .hero-menu-toggle span:last-child { top: 24px; width: 14px; }
+  .promo-page .hero-menu-toggle.is-hidden { opacity: 0; pointer-events: none; }
+  .promo-page .hero-kicker { top: auto; bottom: calc(310 * var(--u)); }
+  .promo-page .hero-title { top: auto; bottom: calc(73 * var(--u)); height: calc(210 * var(--u)); }
+  .promo-page .hero-title-second { font-size: calc(85 * var(--u)); line-height: calc(110.5 * var(--u)); letter-spacing: calc(-3 * var(--u)); }
+  .promo-page .hero-note { top: auto; bottom: calc(274 * var(--u)); }
+  .promo-page .hero-release { top: auto; bottom: calc(230 * var(--u)); }
+  .promo-page .hero-download { top: auto; bottom: calc(102 * var(--u)); }
+  .promo-page .hero-tour { top: auto; bottom: calc(102 * var(--u)); }
+  .promo-page .promo-chrome-logo { display: none; }
+
+  /* Шаги 1–5: текст, подъём, раскрытие маски, WebGL-замена, естественный выход. */
+  .promo-place {
+    --place-text: 0;
+    --place-enter: 0;
+    --place-clip: 40%;
+    --place-exit: 0;
+    height: 600vh;
+    height: 600svh;
+    padding: 0;
+    overflow: visible;
+  }
+  .promo-place-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; }
+  .promo-place-copy {
+    position: absolute;
+    z-index: 3;
+    top: 18vh;
+    left: 8vw;
+    width: 84vw;
+    opacity: var(--place-text);
+    transform: translate3d(0, calc((1 - var(--place-text)) * 28px - var(--place-enter) * 8vh - var(--place-exit) * 110vh), 0);
+    will-change: opacity, transform;
+  }
   .promo-place h2 { font-size: clamp(54px, 4.2vw, 72px); }
-  .promo-place > p { margin-top: 38px; font-size: 18px; }
+  .promo-place-copy > p { margin-top: 30px; font-size: 18px; }
+  .promo-place-media {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: 4vh;
+    width: 80vw;
+    height: 68vh;
+    max-width: 1680px;
+    margin: 0;
+    aspect-ratio: auto;
+    clip-path: inset(0 var(--place-clip) 0 var(--place-clip));
+    transform: translate3d(-50%, calc((1 - var(--place-enter)) * 72% - var(--place-exit) * 110vh), 0);
+    will-change: transform, clip-path;
+  }
+  .promo-place-ornament { z-index: 1; height: 70%; }
 
   .promo-horizontal { height: 460vh; }
   .promo-horizontal-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; }
@@ -633,10 +785,16 @@ html { scroll-behavior: smooth; }
   .infra-flow .infra-card-image img { width: 100%; height: 100%; object-fit: cover; }
   .infra-flow .infra-card-copy { flex: 0 0 auto; width: 100%; min-height: 0; margin-top: calc(var(--infra-height) * .026667); padding: 0; background: transparent; color: var(--tree); }
   .infra-flow .infra-card-copy h3 { max-width: calc(var(--infra-height) * .562222); font: 400 calc(var(--infra-height) * .044444)/1.3 var(--display); font-size: 46px; letter-spacing: calc(var(--infra-height) * .001111); text-transform: uppercase; }
-  .infra-flow .infra-card-copy p { max-width: none; margin-top: calc(var(--infra-height) * .014444); color: var(--muted); font-size: calc(var(--infra-height) * .02); font-weight: 500; line-height: 1.3; }
+  .infra-flow .infra-card-copy p { max-width: none; margin-top: calc(var(--infra-height) * .014444); color: var(--muted); font-size: calc(var(--infra-height) * .02); font-weight: 400; line-height: 1.3; }
   .infra-flow-heading { position: relative; flex: 0 0 calc(var(--infra-height) * .093333); width: calc(var(--infra-height) * .093333); height: 100%; min-height: 0; padding: 0; background: transparent; }
   .infra-flow-heading h2 { margin: calc(var(--infra-height) * .211111) 0 0; color: var(--green); font: 400 calc(var(--infra-height) * .072222)/1.3 var(--display); letter-spacing: calc(var(--infra-height) * -.003333); text-transform: uppercase; white-space: nowrap; writing-mode: vertical-rl; transform: rotate(180deg); }
   .infra-section-heading--nature h2 { margin-top: calc(var(--infra-height) * .095556); }
+
+  .infra-section-heading--sport {
+    background: var(--page);
+    padding-top: calc(var(--infra-height) * .06);
+    padding-bottom: calc(var(--infra-height) * .06);
+  }
 
   .location-panel { position: relative; width: 100%; height: 899px; max-height: 100svh; min-height: 720px; padding: 0; }
   /* Финал инфраструктуры остаётся на месте, а расположение наезжает справа. */
@@ -660,18 +818,19 @@ html { scroll-behavior: smooth; }
       linear-gradient(0deg, #f4f1ec 0%, #f4f1ec00 35%);
   }
   .location-clouds { position: absolute; z-index: 13; right: 0; bottom: 0; left: 0; display: block; height: 0; overflow: visible; pointer-events: none; }
-  .location-clouds img { position: absolute; top: auto !important; bottom: 0; display: block; max-width: none; translate: 0 50%; scale: 1.15; transform-origin: 50% 100%; transform: translate3d(140px, 0, 0); }
+  .location-clouds img { position: absolute; top: auto !important; bottom: 0; display: block; max-width: none; translate: 0 56%; scale: 1.15; transform-origin: 50% 100%; transform: translate3d(140px, 0, 0); }
   .location-title { position: absolute; top: 20.1335%; left: 8.4375%; width: 400px; max-width: none; font-size: 52px; line-height: 67.6px; }
-  .location-accent { position: absolute; top: 35.5951%; left: 8.4375%; width: 362px; margin: 0; font-size: 45px; line-height: 60px; letter-spacing: 0; }
+  .location-accent { position: absolute; top: 35.5951%; left: 8.4375%; width: 362px; margin: -15px 0 0; font-size: 45px; line-height: 60px; letter-spacing: 0; }
   .location-area { position: absolute; top: 20.1335%; left: 33.4375%; width: 275px; max-width: none; margin: 0; }
   .location-area-value { font-size: 45px; line-height: 58.5px; }
   .location-area-description { font-size: 18px; line-height: 23.4px; }
   .location-main-distance { position: absolute; top: 46.0512%; left: 8.4375%; margin: 0; }
   .location-main-distance > span { font-size: 96px; line-height: 124.8px; }
   .location-main-distance p { margin: 53px 0 0 11px; font-size: 40px; line-height: 52px; }
-  .location-facts { position: absolute; top: 63.4038%; left: 8.4375%; gap: 31px; margin: 0; }
+  .location-facts { position: absolute; top: 63.4038%; left: 8.4375%; gap: 0; margin: -60px 0 0; }
   .location-facts div:first-child { width: 226px; }
-  .location-facts div:last-child { width: 172px; }
+  .location-facts div:last-child { width: 172px; border-left: 1px solid #CAC0B2; padding-left: 31px; }
+  .location-title-divider { position: absolute; z-index: 3; left: 30.5%; top: calc(20.1335% + 6px); width: 1px; height: 300px; background: #CAC0B2; }
   .location-facts dt { font-size: 40px; line-height: 52px; }
   .location-facts dd { font-size: 16px; line-height: 20.8px; }
   .location-map { top: 0; left: 24.27%; width: 75.75%; height: 84.65%; }
@@ -727,7 +886,7 @@ html { scroll-behavior: smooth; }
   .promo-journal { height: 420vh; padding: 0; }
   .journal-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 700px; padding: 76px 0 40px; overflow: hidden; }
   .journal-header { grid-template-columns: 1.15fr 1.25fr auto; align-items: start; gap: 50px; padding: 0 4.4vw; }
-  .journal-header h2 { display: flex; gap: 16px; font-size: 52px; white-space: nowrap; }
+  .journal-header h2 { display: block; max-width: 100%; font-size: 52px; }
   .journal-header h2 .accent { font-size: 52px; }
   .journal-header > p { max-width: 738px; font-size: 16px; line-height: 1.45; }
   .journal-header > a { justify-self: end; white-space: nowrap; }
@@ -737,7 +896,7 @@ html { scroll-behavior: smooth; }
   .journal-card:nth-child(even) { padding-top: 64px; }
   .journal-card h3 { font-size: 42px; }
   .journal-card > p { font-size: 16px; }
-  .journal-progress { display: flex; align-items: center; gap: 22px; margin: 30px 4.4vw 0; color: var(--muted); font-size: 12px; }
+  .journal-progress { display: none; align-items: center; gap: 22px; margin: 30px 4.4vw 0; color: var(--muted); font-size: 12px; }
   .journal-progress > span { position: relative; width: 160px; height: 1px; background: #37454326; }
   .journal-progress > span::after { content: ""; position: absolute; inset: 0; background: var(--green); transform: scaleX(var(--journal-progress, 0)); transform-origin: left; }
   .journal-progress output { min-width: 52px; }
@@ -827,9 +986,37 @@ html { scroll-behavior: smooth; }
 }
 
 @media (max-width: 800px) {
+  /* Логотип фиксирован, «Личный просмотр» держится 300px скролла и уходит вверх (см. updateHeroScene). */
+  .promo-page .hero-logo { position: fixed; z-index: 72; left: 16px; top: max(16px, env(safe-area-inset-top)); width: 64px; height: 64px; }
+  .promo-page .hero-private {
+    position: fixed;
+    z-index: 72;
+    left: auto;
+    right: 0;
+    top: 72px;
+    display: grid;
+    place-items: center;
+    width: 168px;
+    height: 44px;
+    min-height: 44px;
+    padding: 6px 14px;
+    border-radius: 22px 0 0 0;
+    background: #eaea92;
+    color: var(--tree);
+    font-size: 13px;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .promo-page .promo-chrome-logo { display: none; }
+  .promo-page .promo-burger { margin-left: auto; }
+  .promo-page .hero-tour { top: 212px; }
+  .promo-page .hero-tour p { text-shadow: 0 1px 8px #252c2b99; }
+  .promo-place-media { clip-path: none; transform: none; }
+  .promo-place-effect canvas { display: none; }
   .hero-mobile-cta-presentation span { font-size: 14px; }
   .gallery-controls { justify-content: center; }
   .request-actions { width: 100%; }
+  .request-phone { display: none; }
   .request-actions .request-button, .request-actions .request-whatsapp { width: 100%; }
   .promo-page .footer { margin-bottom: 0; }
   .promo-page .contact-dialog { margin-bottom: 78px; }
@@ -851,4 +1038,158 @@ html { scroll-behavior: smooth; }
   .infra-card, .journal-card { opacity: 1 !important; transform: none !important; }
   .choice-pins-reveal .choice-pins { opacity: 1; transition: none; }
   .location-clouds img { animation: none; transform: none; }
+  .promo-page .hero { height: 100vh; height: 100svh; }
+  .promo-place { height: auto; padding: 110px 20px 80px; }
+  .promo-place-sticky { position: relative; height: auto; min-height: 0; overflow: visible; }
+  .promo-place-copy { position: relative; top: auto; left: auto; width: auto; opacity: 1; transform: none; }
+  .promo-place-media { position: relative; left: auto; bottom: auto; width: min(100%, 1280px); height: auto; margin: 52px auto 0; aspect-ratio: 16 / 9; clip-path: none; transform: none; }
+  .promo-place-effect canvas { display: none; }
+}
+/* Мобильная карта и блоки страницы. */
+@media (max-width: 800px) {
+  .request-section > .section-label { display: none; }
+  .request-section h2 { margin-top: 0; }
+  .about-house > h2 { text-align: center; white-space: nowrap; font-size: clamp(24px, 5.7vw, 40px); }
+  .about-house > h2 .accent { display: inline; }
+  .house-finish { height: 280px; }
+  .choice-section { touch-action: pan-y; }
+  .choice-map, .choice-pins { transform-origin: center; }
+  .choice-pin { width: 25px; height: 25px; font-size: 10px; }
+  .choice-controls { position: absolute; z-index: 6; right: 20px; bottom: 20px; display: flex; align-items: center; gap: 8px; }
+  .choice-controls button { width: 44px; height: 44px; border: 1px solid #fff; border-radius: 50%; background: #263d32d9; color: white; font-size: 25px; cursor: pointer; }
+  .choice-controls button:disabled { opacity: .5; }
+  .choice-drag-hint { color: white; width: 34px; text-align: center; font-size: 25px; text-shadow: 0 1px 5px #14281d; }
+}
+@media (min-width: 801px) { .choice-controls { display: none; } }
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+  .choice-drag-hint { animation: choice-drag-hint 1.5s ease-in-out infinite alternate; }
+  @keyframes choice-drag-hint { from { transform: translateX(-4px); } to { transform: translateX(4px); } }
+}
+
+/* Мобильная инфраструктура: статичная компоновка и мягкое проявление карточек. */
+@media (max-width: 800px) {
+  .promo-page .hero-private { display: none; }
+  .infra-vertical { text-align: center; }
+  .infra-intro { padding: 0 0 16px; background: transparent; text-align: center; }
+  .infra-intro h2 { margin-top: 0; }
+  .infra-section-heading { background: transparent; text-align: center; }
+  .infra-card { background: var(--green); }
+  .location-nearby-trigger { margin-left: auto; margin-right: auto; }
+  body.reveal-ready .infra-card-copy[data-reveal] .reveal-word { opacity: 1; transform: none; transition: none; }
+}
+@media (max-width: 800px) and (prefers-reduced-motion: no-preference) {
+  body.infra-fade-ready .infra-card { opacity: 0; transition: opacity 420ms var(--ease-out); }
+  body.infra-fade-ready .infra-card.is-mobile-visible { opacity: 1; }
+}
+
+/* Мобильные отступы, расположение и облака. */
+@media (max-width: 800px) {
+  .promo-place { padding-bottom: 0; }
+  .infra-section-heading--sport, .infra-section-heading--nature { padding-top: 0; }
+  .location-panel { padding-top: 0; }
+  .location-title { margin-inline: auto; text-align: center; }
+  .location-nearby-trigger { position: absolute; bottom: 40px; left: 50%; margin: 0; translate: -50% 0; }
+  .location-clouds { position: absolute; z-index: 3; inset: auto 0 0; display: block; height: 150px; pointer-events: none; overflow: hidden; }
+  .location-clouds img { display: none; }
+  .location-clouds img:first-child, .location-clouds img:nth-child(8) { position: absolute; display: block; top: auto !important; bottom: -65px; width: 75%; height: auto; max-width: none; transform: none !important; }
+  .location-clouds img:first-child { left: -20% !important; }
+  .location-clouds img:nth-child(8) { left: 45% !important; }
+  .promo-page h3 { font-size: 38px; }
+}
+
+/* Десктоп: первый экран уходит вместе со страницей, секция «Место» короче. */
+@media (min-width: 801px) {
+  .promo-page .hero { height: 100vh; height: 100svh; }
+  .promo-page .hero-inner { position: relative; min-height: 0; }
+  .promo-page .hero-private { position: absolute; }
+  .promo-place { height: 500vh; height: 500svh; }
+  .promo-place-ornament { display: none; }
+}
+@media (min-width: 801px) and (prefers-reduced-motion: reduce) {
+  .promo-place { height: auto; }
+}
+
+/* Логотип вынесен из обрезаемого первого экрана и закреплён относительно окна. */
+.promo-page .hero-logo { --u: .0520833333vw; }
+
+/* Заголовок инфраструктуры остаётся внутри своей колонки с зазором до карточки. */
+@media (min-width: 801px) {
+  .infra-intro { container-type: inline-size; }
+  .infra-intro h2 { font-size: min(calc(var(--infra-height) * .072222), 14cqw); overflow-wrap: anywhere; }
+}
+@media (min-width: 1200px) {
+  .infra-intro { width: min(calc(var(--infra-height) * .416111), max(1px, calc(50vw - var(--infra-height) * .286111 - max(24px, 50vw - var(--infra-height) * .702222 - 64px) - 24px))); }
+}
+
+/* Одна фиксированная кнопка меню на всех секциях. */
+.promo-page .promo-chrome { opacity: 1; visibility: visible; }
+.promo-page .promo-burger { margin-left: auto; }
+.promo-page .hero-menu-toggle { display: none; }
+@media (min-width: 801px) {
+  .promo-page .promo-chrome { padding: 2.65625vw 1.40625vw 0; }
+  .promo-page .promo-burger { width: 44px; height: 44px; margin-top: 0; }
+  .promo-page .promo-burger span { left: 11px; width: 20px; }
+  .promo-page .promo-burger span:first-child { top: 17px; }
+  .promo-page .promo-burger span:last-child { top: 24px; width: 14px; }
+}
+
+/* Плавная смена изображений без зависимости от WebGL. */
+.promo-place-image--second { transition: opacity 850ms var(--ease-out); }
+@media (min-width: 801px) { .promo-page .hero-logo { left: 35px; } }
+
+/* Мобильный генплан: изображение без выбора объектов и облака сверху. */
+@media (max-width: 800px) {
+  .choice-section { touch-action: auto; }
+  .choice-section .choice-heading, .choice-section .choice-pins, .choice-section .choice-controls { display: none; }
+  .choice-section::before {
+    height: 150px;
+    background: url('assets/promo-cloud-wide.png') center top / 100% auto no-repeat;
+  }
+}
+
+/* Изображение остаётся на экране до конца сцены; следующая секция начинается через 200 px. */
+@media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
+  .promo-place-media {
+    bottom: 200px;
+    transform: translate3d(-50%, calc((1 - var(--place-enter)) * 72%), 0);
+  }
+}
+
+/* Короткая прокрутка пяти стадий сцены перед следующей секцией. */
+@media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
+  .promo-place { height: calc(100svh + 600px); }
+}
+
+/* Исходные фотографии без увеличения относительно их разрешения. */
+.promo-place-media { width: min(100%, 1100px); max-width: 1100px; height: auto; aspect-ratio: 1100 / 709; }
+.promo-place-image { object-fit: contain; }
+@media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
+  .promo-place-media { width: min(80vw, 1100px); height: auto; aspect-ratio: 1100 / 709; }
+}
+
+/* Первый экран: закреплённое сжатие, затем обычный уход вверх. */
+@media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
+  .promo-page .hero { height: calc(100svh + 160px); }
+  .promo-page .hero-inner {
+    position: sticky;
+    top: 0;
+    transform: scale(var(--hero-frame-scale, 1));
+    transform-origin: center;
+  }
+}
+
+/* Подпись под фотографией появляется после её смены на десктопе. */
+.promo-place-caption { display: none; }
+@media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
+  .promo-place-copy > p { display: none; }
+  .promo-place-caption { position: absolute; z-index: 3; left: 10%; right: 10%; bottom: 105px; display: block; margin: 0; color: var(--muted); font-size: 18px; line-height: 1.65; opacity: 0; transition: opacity 400ms var(--ease-out); }
+  .promo-place.is-second-image .promo-place-caption { opacity: 1; transition-delay: 850ms; }
+}
+
+/* Переход по референсам: заголовок, раскрытие фотографии, смена кадра и подпись. */
+@media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
+  .promo-place-copy { top: 9vh; transform: translate3d(0, calc((1 - var(--place-text)) * 28px), 0); }
+  .promo-place-media { top: 24.2vh; bottom: auto; width: min(80vw, 1100px, calc((100svh - 390px) * 1.5515)); transform: translate3d(-50%, calc((1 - var(--place-enter)) * 55%), 0); }
+  .promo-place-image--second { transition: none; }
+  .promo-place-caption, .promo-place.is-second-image .promo-place-caption { top: calc(24.2vh + min(51.56vw, 709px, 100svh - 390px) + 45px); bottom: auto; opacity: var(--place-caption-opacity, 0); transition: none; }
 }
