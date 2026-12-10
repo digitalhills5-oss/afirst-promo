@@ -236,8 +236,8 @@ const server = http.createServer(async (req, res) => {
     const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
     if (pathname.startsWith('/api/')) return await handleApi(req, res, pathname);
     if (pathname.startsWith('/data/') || pathname === '/data' || pathname.split('/').some(part => part.startsWith('.'))) return send(res, 403, 'Forbidden');
-    const publicPath = pathname === '/' ? '/promo.html' : pathname === '/admin' ? '/admin/index.html'
-      : (pathname === '/promo' || pathname === '/promo/') ? '/promo.html'
+    const publicPath = pathname === '/' ? '/index.html' : pathname === '/admin' ? '/admin/index.html'
+      : (pathname === '/promo' || pathname === '/promo/') ? '/index.html'
         : pathname;
     const file = path.resolve(root, `.${publicPath.endsWith('/') ? `${publicPath}index.html` : publicPath}`);
     if (file !== root && !file.startsWith(root + path.sep)) return send(res, 403, 'Forbidden');

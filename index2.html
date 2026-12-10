@@ -8,17 +8,14 @@
   <title>А‑Первый — Promo</title>
   <link rel="icon" href="assets/imgGroup2.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=20261209-01">
-  <link rel="stylesheet" href="promo.css?v=20261209-50">
+  <link rel="stylesheet" href="promo.css?v=20261209-47">
   <script src="assets/vendor/SmoothScroll.min.js" defer></script>
   <script src="smooth-scroll-config.js" defer></script>
   <script src="assets/vendor/jquery-3.7.1.min.js" defer></script>
   <script src="assets/vendor/jquery.ripples-min.js" defer></script>
   <script src="assets/vendor/simpleParallax.min.js" defer></script>
-  <script src="assets/vendor/three.min.js" defer></script>
-  <script src="assets/vendor/gsap.min.js" defer></script>
-  <script src="assets/vendor/hover-effect.umd.js?v=20261209-1" defer></script>
   <script src="assets/infrastructure-points.js" defer></script>
-  <script src="promo.js?v=20261209-33" defer></script>
+  <script src="promo.js?v=20261209-31" defer></script>
 </head>
 <body class="promo-page">
   <main id="top">
@@ -33,22 +30,14 @@
           <div class="hero-shade" aria-hidden="true"></div>
         </div>
         <header class="hero-header">
-          <a class="hero-logo" href="#top" aria-label="А‑Первый — наверх">
-            <span class="hero-logo-backdrop" aria-hidden="true"></span>
-            <svg viewBox="0 0 100 100" role="img" aria-label="А‑Первый">
-              <defs><path id="hero-logo-circle" d="M50,50 m-36,0 a36,36 0 1,1 72,0 a36,36 0 1,1 -72,0"/></defs>
-              <g class="hero-logo-letters"><text><textPath href="#hero-logo-circle">А‑ПЕРВЫЙ • КЛУБНЫЙ КОТТЕДЖНЫЙ ПОСЁЛОК • </textPath></text></g>
-              <use href="assets/promo-logo-mark.svg#a-first-mark" transform="translate(27 31.5)"/>
-            </svg>
-          </a>
-          <button type="button" class="hero-private" data-contact="Записать на просмотр">Личный просмотр</button>
-          <button type="button" class="hero-menu-toggle" aria-label="Открыть меню" aria-haspopup="dialog"><span></span><span></span></button>
+          <a class="hero-logo" href="#top" aria-label="А‑Первый — наверх"><img src="assets/hero-logo.png" width="254" height="252" alt="А‑Первый"></a>
+          <button type="button" class="hero-private" data-contact="Скачать презентацию">Скачать презентацию</button>
         </header>
-        <p class="hero-kicker"><span aria-hidden="true">—</span><span>Клубный коттеджный посёлок премиум-класса</span></p>
+        <p class="hero-kicker"><span aria-hidden="true">—</span><span>Клубный коттеджный посёлок бизнес-класса</span></p>
         <h1 id="hero-title" class="hero-title">
           <span class="hero-title-first">Ваш дом</span>
           <span class="hero-title-accent">в подмосковье</span>
-          <span class="hero-title-second">в окружении леса</span>
+          <span class="hero-title-second">окружен вековым лесом</span>
         </h1>
         <button type="button" class="hero-download" data-contact="Получить презентацию с планировкой">
           <img src="assets/hero-arrow.png" width="52" height="51" alt="">
@@ -68,27 +57,16 @@
         <span>Получить презентацию с планировкой</span>
         <svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
-      <button type="button" class="hero-mobile-cta-house" data-contact="Записать на просмотр">
-        <span>Личный просмотр</span>
+      <button type="button" class="hero-mobile-cta-house" data-contact="Подобрать дом">
+        <span>Подобрать дом</span>
         <svg viewBox="0 0 24 24" width="21" height="21" fill="none" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </div>
 
     <section class="promo-place" id="place" aria-labelledby="place-title">
-      <div class="promo-place-sticky">
-        <div class="promo-place-ornament" aria-hidden="true"></div>
-        <div class="promo-place-copy">
-          <h2 id="place-title" data-reveal>Место, где ставишь<br><span class="accent">жизнь на паузу...</span></h2>
-          <p data-reveal>Тишина соснового леса, прогулки без маршрута<br>и дом, куда хочется возвращаться.</p>
-        </div>
-        <div class="promo-place-media">
-          <div class="promo-place-effect">
-            <img class="promo-place-image promo-place-image--first" src="assets/place-city-original.png" width="1100" height="709" alt="Городская суета за панорамными окнами" loading="lazy">
-            <img class="promo-place-image promo-place-image--second" src="assets/place-forest-original.png" width="1110" height="709" alt="Светлая гостиная с камином и видом на сосновый лес" loading="lazy">
-          </div>
-        </div>
-        <p class="promo-place-caption">Тишина соснового леса, прогулки без маршрута<br>и дом, куда хочется возвращаться.</p>
-      </div>
+      <div class="promo-place-ornament" aria-hidden="true"></div>
+      <h2 id="place-title" data-reveal>Место, где ставишь<br><span class="accent">жизнь на паузу...</span></h2>
+      <p data-reveal>Тишина соснового леса, прогулки без маршрута<br>и дом, куда хочется возвращаться.</p>
     </section>
 
     <section class="promo-horizontal" id="infrastructure" aria-label="Инфраструктура посёлка">
@@ -216,12 +194,11 @@
       </div>
       <h2 class="location-title" id="location-title" data-reveal>Комфортное<br>расположение</h2>
       <p class="location-accent" data-reveal>в подмосковье</p>
-      <span class="location-title-divider" aria-hidden="true"></span>
       <div class="location-area" data-reveal>
         <p class="location-area-value">12.5 га</p>
         <p class="location-area-description">Площадь закрытого поселка в&nbsp;деревне “Поповка” Дмитровского округа</p>
       </div>
-      <div class="location-main-distance" data-reveal><span>45</span><p>КМ ОТ МКАД</p></div>
+      <div class="location-main-distance" data-reveal><span>45</span><p>км от МКАД</p></div>
       <dl class="location-facts" data-reveal>
         <div><dt>36 км</dt><dd>по Дмитровскому шоссе</dd></div>
         <div><dt>35 мин</dt><dd>до Зеленограда</dd></div>
@@ -249,6 +226,7 @@
       <img class="choice-map" src="assets/promo-map.webp" alt="Генплан посёлка с номерами домов" loading="lazy">
       <div class="choice-heading">
         <h2 id="choice-title" data-reveal>Выбор объекта</h2>
+        <p data-reveal>Нажмите на номер дома, чтобы увидеть характеристики.</p>
       </div>
       <div class="choice-pins" aria-label="Дома на генплане">
         <button type="button" class="choice-pin" style="--x:55.71502%;--y:19.41659%" data-house="4" data-status="empty" aria-label="Объект 4 не заполнен" disabled></button>
@@ -320,7 +298,7 @@
 
     <section class="ready-houses" id="ready-houses" aria-labelledby="ready-title">
       <header>
-        <h2 id="ready-title" data-reveal>Коллекция ПОЛНОСТЬЮ<br>готовых к проживанию домов</h2>
+        <h2 id="ready-title" data-reveal>Коллекция полностью<br>готовых к проживанию домов</h2>
       </header>
       <div class="ready-track">
         <article class="ready-card">
@@ -626,7 +604,7 @@
         <p class="legal">Политика конфиденциальности<br>Согласие на обработку персональных данных</p>
       </div>
       <div class="footer-contact">
-        <h2 style="font-size: 40px">Контакты</h2>
+        <h2>Контакты</h2>
         <a class="footer-phone" href="tel:+79647272848">+7 (964) 727-28-48</a>
         <div class="socials">
           <a href="https://wa.me/79647272848" aria-label="WhatsApp"><img src="assets/imgSocials.svg" alt=""></a>
@@ -636,6 +614,7 @@
       </div>
       <address class="footer-address">
         <p>Московская область, Дмитровский городской округ, д. Поповка</p>
+        <a href="https://yandex.ru/maps/?text=Московская%20область%2C%20Дмитровский%20городской%20округ%2C%20деревня%20Поповка">Как добраться</a>
       </address>
     </div>
   </footer>
