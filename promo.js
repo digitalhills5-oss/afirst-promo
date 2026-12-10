@@ -1339,7 +1339,7 @@ renderNearby();
   controls.className = 'choice-controls';
   controls.innerHTML = '<span class="choice-drag-hint" aria-hidden="true">↔</span><button type="button" data-zoom="out" aria-label="Уменьшить карту">−</button><button type="button" data-zoom="in" aria-label="Увеличить карту">+</button>';
   choiceSection.append(controls);
-  let zoom = 1, offset = 0, startX = 0, startOffset = 0, dragging = false;
+  let zoom = 1, offset = 0, startX = 0, startOffset = 0, dragging = false, moved = false, pointerId = null;
   const render = () => {
     if (!mobile.matches) { choiceMap.style.transform = ''; choicePins.style.transform = ''; return; }
     const width = parseFloat(choicePins.style.width) || choiceSection.clientWidth;
@@ -1357,16 +1357,26 @@ renderNearby();
     zoom = Math.max(1, Math.min(2, zoom + (button.dataset.zoom === 'in' ? .25 : -.25)));
     render();
   });
+  choiceMap.addEventListener('dragstart', event => event.preventDefault());
   choiceSection.addEventListener('pointerdown', event => {
-    if (!mobile.matches || getComputedStyle(controls).display === 'none' || event.pointerType !== 'touch' || event.target.closest('.choice-controls')) return;
-    dragging = true; startX = event.clientX; startOffset = offset;
+    if (!mobile.matches || event.button !== 0 || event.target.closest('.choice-controls')) return;
+    dragging = true; moved = false; pointerId = event.pointerId;
+    startX = event.clientX; startOffset = offset;
   });
   choiceSection.addEventListener('pointermove', event => {
-    if (!dragging) return;
-    offset = startOffset + event.clientX - startX;
+    if (!dragging || event.pointerId !== pointerId) return;
+    const delta = event.clientX - startX;
+    if (!moved && Math.abs(delta) < 6) return;
+    if (!moved) { moved = true; choiceSection.setPointerCapture(event.pointerId); }
+    offset = startOffset + delta;
     render();
   });
-  ['pointerup', 'pointercancel', 'pointerleave'].forEach(type => choiceSection.addEventListener(type, () => { dragging = false; }));
+  ['pointerup', 'pointercancel'].forEach(type => choiceSection.addEventListener(type, event => {
+    if (event.pointerId === pointerId) { dragging = false; pointerId = null; }
+  }));
+  choiceSection.addEventListener('click', event => {
+    if (moved) { event.preventDefault(); event.stopPropagation(); moved = false; }
+  }, true);
   window.addEventListener('resize', render);
   render();
 })();

@@ -1137,15 +1137,6 @@ html { scroll-behavior: smooth; }
 .promo-place-image--second { transition: opacity 850ms var(--ease-out); }
 @media (min-width: 801px) { .promo-page .hero-logo { left: 35px; } }
 
-/* Мобильный генплан: изображение без выбора объектов и облака сверху. */
-@media (max-width: 800px) {
-  .choice-section { touch-action: auto; }
-  .choice-section .choice-heading, .choice-section .choice-pins, .choice-section .choice-controls { display: none; }
-  .choice-section::before {
-    height: 150px;
-    background: url('assets/promo-cloud-wide.png') center top / 100% auto no-repeat;
-  }
-}
 
 /* Изображение остаётся на экране до конца сцены; следующая секция начинается через 200 px. */
 @media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
@@ -1192,4 +1183,7 @@ html { scroll-behavior: smooth; }
   .promo-place-media { top: 24.2vh; bottom: auto; width: min(80vw, 1100px, calc((100svh - 390px) * 1.5515)); transform: translate3d(-50%, calc((1 - var(--place-enter)) * 55%), 0); }
   .promo-place-image--second { transition: none; }
   .promo-place-caption, .promo-place.is-second-image .promo-place-caption { top: calc(24.2vh + min(51.56vw, 709px, 100svh - 390px) + 45px); bottom: auto; opacity: var(--place-caption-opacity, 0); transition: none; }
+}
+@media (max-width: 800px) {
+  .choice-section::before { background: none; }
 }

@@ -4,6 +4,8 @@
   "private": true,
   "description": "Лендинг клубного коттеджного посёлка «А‑Первый»",
   "scripts": {
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "start": "node server.js --host 0.0.0.0",
+    "setup-admin": "node scripts/setup-admin.js"
   }
 }
