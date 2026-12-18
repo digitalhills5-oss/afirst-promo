@@ -1385,3 +1385,54 @@ renderNearby();
   window.addEventListener('resize', render);
   render();
 })();
+
+// Предложение показывается один раз в браузере посетителя.
+(() => {
+  const dialog = document.querySelector('.offer-dialog');
+  const form = dialog.querySelector('.offer-form');
+  const fields = [form.elements.name, form.elements.phone, form.elements.consent];
+  const link = dialog.querySelector('.offer-whatsapp');
+  const key = 'afirst-year-end-offer-shown';
+  let shown = false, pending = false;
+  try { shown = localStorage.getItem(key) === '1'; } catch { /* Хранилище может быть отключено. */ }
+  function show() {
+    if (shown) return;
+    if (document.querySelector('dialog[open]')) { pending = true; return; }
+    dialog.showModal();
+    shown = true; pending = false;
+    try { localStorage.setItem(key, '1'); } catch { /* В этой вкладке повторного показа не будет. */ }
+  }
+  window.setTimeout(show, 15000);
+  document.addEventListener('mouseout', event => {
+    if (event.clientY <= 0 && !event.relatedTarget) show();
+  });
+  document.addEventListener('close', event => {
+    if (pending && event.target !== dialog) window.setTimeout(show, 0);
+  }, true);
+  dialog.querySelector('.offer-close').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+  function validate(field) {
+    const value = field.value.trim();
+    let error = '';
+    if (field === fields[0] && (value.length < 2 || !/\p{L}/u.test(value))) error = 'Введите имя (не менее 2 букв).';
+    if (field === fields[1] && (!/^\+?[\d\s().-]+$/.test(value) || value.replace(/\D/g, '').length < 10 || value.replace(/\D/g, '').length > 15)) error = 'Введите номер телефона из 10–15 цифр.';
+    if (field === fields[2] && !field.checked) error = 'Подтвердите согласие на обработку персональных данных.';
+    field.setAttribute('aria-invalid', String(Boolean(error)));
+    document.getElementById(field.getAttribute('aria-describedby')).textContent = error;
+    return error;
+  }
+  form.addEventListener('input', event => {
+    if (!fields.includes(event.target)) return;
+    link.hidden = true;
+    if (event.target.getAttribute('aria-invalid') === 'true') validate(event.target);
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const errors = fields.map(validate), first = errors.findIndex(Boolean);
+    if (first !== -1) { fields[first].focus(); return; }
+    const message = `Здравствуйте! Хочу узнать условия акции «Выгода до 1 200 000 ₽ до конца года».\nИмя: ${fields[0].value.trim()}\nТелефон: ${fields[1].value.trim()}`;
+    link.href = `https://wa.me/79647272848?text=${encodeURIComponent(message)}`;
+    link.hidden = false;
+    link.focus();
+  });
+})();

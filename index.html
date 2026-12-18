@@ -711,5 +711,19 @@
       <a class="booking-whatsapp" target="_blank" rel="noopener noreferrer" hidden>Открыть в WhatsApp</a>
     </form>
   </dialog>
+  <dialog class="offer-dialog" aria-labelledby="offer-title">
+    <button type="button" class="offer-close dialog-close" aria-label="Закрыть">×</button>
+    <img class="offer-image" src="assets/hero-house.webp" alt="Дом в посёлке А‑Первый" loading="lazy">
+    <div class="offer-content">
+      <h2 id="offer-title">Получи выгоду до 1 200 000 <span class="offer-currency">₽</span> до конца года</h2>
+      <form class="offer-form" novalidate>
+        <div class="booking-field"><label for="offer-name">Имя</label><input id="offer-name" name="name" autocomplete="name" maxlength="80" required aria-describedby="offer-name-error"><p id="offer-name-error" class="booking-error" aria-live="polite"></p></div>
+        <div class="booking-field"><label for="offer-phone">Телефон</label><input id="offer-phone" name="phone" type="tel" autocomplete="tel" maxlength="32" required placeholder="+7 (___) ___-__-__" aria-describedby="offer-phone-error"><p id="offer-phone-error" class="booking-error" aria-live="polite"></p></div>
+        <div class="booking-consent"><input id="offer-consent" name="consent" type="checkbox" required aria-describedby="offer-consent-error"><label for="offer-consent">Я соглашаюсь с <a href="/privacy.html" target="_blank" rel="noopener noreferrer">условиями обработки персональных данных</a></label><p id="offer-consent-error" class="booking-error" aria-live="polite"></p></div>
+        <button type="submit" class="booking-submit">Узнать условия акции</button>
+        <a class="booking-whatsapp offer-whatsapp" target="_blank" rel="noopener noreferrer" hidden>Открыть в WhatsApp</a>
+      </form>
+    </div>
+  </dialog>
 </body>
 </html>
